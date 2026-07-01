@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}
+body{height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;
+background:linear-gradient(135deg,#ff9ab5,#ff3f7f);background-size:200% 200%;animation:bg 8s ease infinite}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+#open{text-align:center;color:#fff;cursor:pointer;animation:pulse 1.5s infinite;z-index:2}
+#open h1{font-size:35px}#open p{font-size:22px;margin-top:15px}
+.card{display:none;opacity:0;background:#fff;padding:45px 30px;border-radius:30px;
+box-shadow:0 0 30px #ff2f6d;transition:.8s;text-align:center;z-index:2}
+.card.show{opacity:1}
+.card h1{color:#ff2f6d;font-size:42px}
+.bottom{display:none;position:fixed;bottom:25px;width:100%;text-align:center;color:#fff;font-size:22px;font-weight:bold;z-index:2}
+.heart{position:absolute;pointer-events:none;animation:up linear infinite}
+@keyframes up{from{transform:translateY(100vh);opacity:1}to{transform:translateY(-120px);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+</style>
+</head>
+<body>
+
+<div id="open" onclick="showMessage()">
+<h1>💌 رسالة ليكي</h1>
+<p>اضغطي عشان تفتحيها ❤️</p>
+</div>
+
+<div class="card" id="card">
+<h1>❤️ بحبك يا حونش ❤️</h1>
+</div>
+
+<div class="bottom" id="bottom">
+شمال يمين<br>الحونشاية نورسين ❤️
+</div>
+
+<audio id="music">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showMessage(){
+document.getElementById("open").style.display="none";
+document.getElementById("music").play().catch(()=>{});
+setTimeout(()=>{
+let card=document.getElementById("card");
+card.style.display="block";
+setTimeout(()=>card.classList.add("show"),50);
+document.getElementById("bottom").style.display="block";
+},2000);
+}
+let hearts=["❤️","💖","💕","💗"];
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+h.style.animationDuration=(4+Math.random()*5)+"s";
+h.style.animationDelay=(Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
